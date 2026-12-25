@@ -1,0 +1,27 @@
+name: Reproduce committed sources
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      - run: npm ci --prefix ts --ignore-scripts --no-audit --no-fund
+      - run: test ! -e spec/apple-review.json
+      - run: node scripts/generate.mjs
+      - run: |
+          git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard)"

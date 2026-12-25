@@ -7,6 +7,8 @@ Server-side SDKs for Apple device management. Each language has one installable 
 | [TypeScript](ts/) | `npm install @llvik/apple-it-ts`          | [npm](https://www.npmjs.com/package/@llvik/apple-it-ts)             |
 | [Go](go/)         | `go get github.com/llvik-com/apple-it/go` | [Go reference](https://pkg.go.dev/github.com/llvik-com/apple-it/go) |
 
+[Browse the SDK documentation](https://llvik-com.github.io/apple-it/) · [Review and release workflow](AUTOMATION.md)
+
 ## Modules
 
 | Module                                                                                                 | Scope                                                                                                                                      | What your application supplies                                                          |

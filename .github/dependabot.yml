@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ["/ts", "/ci"]
+    schedule: {interval: weekly}
+    groups:
+      tooling:
+        dependency-type: development
+        update-types: [minor, patch]
+  - package-ecosystem: gomod
+    directory: "/go"
+    schedule: {interval: weekly}
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: {interval: weekly}
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: [minor, patch]

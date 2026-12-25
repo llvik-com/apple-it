@@ -8,6 +8,8 @@ const [checkout, cache] = process.argv.slice(2).map((p) => resolve(p))
 if (!checkout) throw Error('Supply an apple/device-management checkout')
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 await copyFile(checkout + '/LICENSE.txt', 'LICENSE.apple-device-management.txt')
+import { recordContract } from './apple-contract.mjs'
+const contracts = {}
 const pages = new Map()
 async function doc(slug) {
   if (!pages.has(slug)) {
@@ -77,7 +79,9 @@ for (const [service, index, sections, extra, origin] of [
         .replace(/-(.)/g, (_, x) => x.toUpperCase())
     assert.match(name, /^[a-z][a-zA-Z]+$/)
     assert(!Object.hasOwn(catalog, name))
-    const parts = (await doc(slug)).primaryContentSections
+    const definition = await doc(slug)
+    contracts[slug] = recordContract(definition)
+    const parts = definition.primaryContentSections
     const [method, url] = parts
       .find((s) => s.kind === 'restEndpoint')
       .tokens.map((t) => t.text)
@@ -97,6 +101,10 @@ for (const [service, index, sections, extra, origin] of [
     JSON.stringify(catalog, null, 2) + '\n',
   )
 }
+await writeFile(
+  'spec/device-contracts.json',
+  JSON.stringify(contracts, null, 2) + '\n',
+)
 const types = {}
 for (const [mod, specs] of Object.entries({
   mdm: [

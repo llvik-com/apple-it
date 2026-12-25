@@ -1,0 +1,86 @@
+name: Publish Go SDK release
+on:
+  push:
+    tags: ['go/v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    if: github.repository == 'llvik-com/apple-it' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    outputs:
+      sha512: ${{ steps.module.outputs.sha512 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false, fetch-depth: 0}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: 24, package-manager-cache: false}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: {go-version: stable, cache: false}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ci/release-guard.sh go
+      - run: cd go && go test ./... && go vet ./...
+      - run: go install github.com/CycloneDX/cyclonedx-gomod/cmd/cyclonedx-gomod@v1.12.0
+      - name: Build dependency inventory and retrieve public module
+        id: module
+        run: |
+          version=v$(node -p "require('./spec/versions.json').go")
+          (cd go && go mod download all && cyclonedx-gomod mod -type library -json -output ../go.cdx.json .)
+          test "$(jq .bomFormat -r go.cdx.json)" = CycloneDX
+          if [[ "$GITHUB_EVENT_NAME" != push ]]; then exit 0; fi
+          cd "$RUNNER_TEMP"
+          for delay in 5 10 20 30 60 60 60; do
+            if GOPROXY=https://proxy.golang.org go mod download -json "github.com/llvik-com/apple-it/go@$version" >module.json; then break; fi
+            sleep "$delay"
+          done
+          zip=$(jq -er .Zip module.json)
+          test "$(jq -r .Version module.json)" = "$version"
+          diff -qr "$GITHUB_WORKSPACE/go" "$(jq -er .Dir module.json)" --exclude=go.sum
+          git -C "$GITHUB_WORKSPACE" show HEAD:go/go.sum | cmp - "$(jq -er .Dir module.json)/go.sum"
+          cp "$zip" "$GITHUB_WORKSPACE/module.zip"
+          echo "sha512=$(sha512sum "$zip" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: go-module
+          path: |
+            go.cdx.json
+            module.zip
+          retention-days: 7
+  release:
+    needs: prepare
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {name: go-module}
+      - env:
+          EXPECTED: ${{ needs.prepare.outputs.sha512 }}
+        run: echo "$EXPECTED  module.zip" | sha512sum --check --strict -
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: module.zip
+          create-storage-record: false
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: module.zip
+          sbom-path: go.cdx.json
+          create-storage-record: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Go SDK ${GITHUB_REF_NAME#go/}" --generate-notes go.cdx.json
+  verify:
+    needs: [prepare, release]
+    uses: ./.github/workflows/release-check.yml
+    with:
+      language: go
+      sha512: ${{ needs.prepare.outputs.sha512 }}
