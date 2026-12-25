@@ -1,7 +1,7 @@
 name: Check Apple APIs
 on:
   schedule:
-    - cron: '17 2 * * *'
+    - cron: '0 0 * * *' # 08:00 Beijing time (UTC+8)
   workflow_dispatch:
     inputs:
       preview:
