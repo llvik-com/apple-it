@@ -190,7 +190,16 @@ try {
   report =
     'Schema review required. See the collection log, fix the extractor, regenerate both SDKs and remove the review marker before merging.'
 }
-git('add', '--', 'spec', 'go', 'ts', 'LICENSE.apple-device-management.txt')
+git(
+  'add',
+  '-u',
+  '--',
+  'spec',
+  'go',
+  'ts',
+  'LICENSE.apple-device-management.txt',
+)
+if (draft) git('add', '--', 'spec/apple-review.json')
 const patch = git(
   'diff',
   '--cached',
