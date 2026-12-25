@@ -28,7 +28,6 @@ else
   git push origin "HEAD:refs/heads/$branch"
 fi
 echo "[Review branch]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
-flags=()
-if [[ "$DRAFT" == true ]];then flags+=(--draft);fi
-gh pr create --base main --head "$branch" --title "Review Apple API updates ($DIGEST)" \
-  --body-file "$RUNNER_TEMP/review/summary.md" "${flags[@]}" >> "$GITHUB_STEP_SUMMARY"
+flags=(--base main --head "$branch" --title "Review Apple API updates ($DIGEST)" --body-file "$RUNNER_TEMP/review/summary.md")
+if [[ "$DRAFT" == true ]]; then flags+=(--draft); fi
+gh pr create "${flags[@]}" >> "$GITHUB_STEP_SUMMARY"

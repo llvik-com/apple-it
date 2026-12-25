@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Publish TypeScript SDK to npm', 'Publish Go SDK release']
+    types: [completed]
 permissions:
   contents: read
 concurrency:
@@ -10,7 +13,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.repository == 'llvik-com/apple-it' && github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'llvik-com/apple-it' && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
