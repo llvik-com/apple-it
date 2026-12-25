@@ -1,5 +1,5 @@
 // Code generated from Apple Device Management. DO NOT EDIT.
-export const version = '1.0.0'
+export const version = '1.1.0'
 export const operations = {
   listDevices: { method: 'GET', path: '/v1/orgDevices', body: false },
   getDevice: { method: 'GET', path: '/v1/orgDevices/{id}', body: false },

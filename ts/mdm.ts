@@ -25,13 +25,13 @@ export function checkIn(message: Dictionary): CheckInType {
   if (!checkIns.includes(type)) throw new TypeError('Unknown MDM check-in')
   return type
 }
-const statuses = [
+export const statuses = Object.freeze([
   'Idle',
   'Acknowledged',
   'Error',
   'CommandFormatError',
   'NotNow',
-] as const
+] as const)
 export type Status = (typeof statuses)[number]
 /** Pass the expected UUID when processing a command receipt. */
 export function result(message: Dictionary, expected?: string): Status {
@@ -44,4 +44,22 @@ export function result(message: Dictionary, expected?: string): Status {
   )
     throw new TypeError('Invalid or mismatched MDM response')
   return status
+}
+
+export * from './plist.js'
+import { encodePlist, type Plist } from './plist.js'
+/** Validate and encode a command dictionary, preserving byte and field order. */
+export function encodeCommand(
+  uuid: string,
+  fields: Record<string, Plist>,
+): string {
+  if (!uuid.trim() || !commands.includes(fields.RequestType as CommandType))
+    throw new TypeError('Invalid MDM command')
+  return encodePlist({ CommandUUID: uuid, Command: fields })
+}
+export function isCheckInType(value: unknown): value is CheckInType {
+  return typeof value === 'string' && checkIns.includes(value as CheckInType)
+}
+export function isStatus(value: unknown): value is Status {
+  return typeof value === 'string' && statuses.includes(value as Status)
 }

@@ -2,7 +2,7 @@
 package business
 
 // Version identifies the SDK release.
-const Version = "1.0.0"
+const Version = "1.1.0"
 
 // Operation identifies an Apple Business API endpoint.
 type Operation string

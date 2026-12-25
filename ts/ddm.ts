@@ -42,12 +42,8 @@ export function statusSubscription(
 ) {
   if (!names.length || names.some((name) => !statusItems.includes(name)))
     throw new TypeError('Invalid status items')
-  return declaration(
-    'com.apple.configuration.management.status-subscriptions',
-    identifier,
-    serverToken,
-    { StatusItems: names.map((Name) => ({ Name })) },
-  )
+  const body = subscriptionsBody(identifier, names)
+  return declaration(body.Type, identifier, serverToken, body.Payload)
 }
 export function activation(
   identifier: string,
@@ -56,9 +52,8 @@ export function activation(
 ) {
   if (!configurations.length || configurations.some((id) => !id.trim()))
     throw new TypeError('Invalid configuration references')
-  return declaration('com.apple.activation.simple', identifier, serverToken, {
-    StandardConfigurations: [...configurations],
-  })
+  const body = activationBody(identifier, configurations)
+  return declaration(body.Type, identifier, serverToken, body.Payload)
 }
 export function tokens(token: string, timestamp: Date) {
   if (!token.trim()) throw new TypeError('Empty declarations token')
@@ -76,8 +71,7 @@ const groups = {
   configuration: 'Configurations',
   management: 'Management',
 } as const
-export function manifest(token: string, items: readonly Declaration[]) {
-  if (!token.trim()) throw new TypeError('Empty declarations token')
+export function descriptors(items: readonly Declaration[]) {
   const Declarations: Record<(typeof groups)[keyof typeof groups], Item[]> = {
     Activations: [],
     Assets: [],
@@ -92,7 +86,11 @@ export function manifest(token: string, items: readonly Declaration[]) {
     const group = groups[Type.split('.')[2] as keyof typeof groups]
     Declarations[group].push({ Identifier, ServerToken })
   }
-  return { DeclarationsToken: token, Declarations }
+  return Declarations
+}
+export function manifest(token: string, items: readonly Declaration[]) {
+  if (!token.trim()) throw new TypeError('Empty declarations token')
+  return { DeclarationsToken: token, Declarations: descriptors(items) }
 }
 /** Use the full endpoint and only this device's authorized declaration set. */
 export function lookup(endpoint: string, items: readonly Declaration[]) {
@@ -104,6 +102,7 @@ export function lookup(endpoint: string, items: readonly Declaration[]) {
 export interface StatusReport {
   StatusItems: Dictionary
   Errors: Dictionary[]
+  FullReport?: boolean
 }
 /** Decode the plist Data bytes of a status check-in. */
 export function statusReport(data: Uint8Array): StatusReport {
@@ -116,8 +115,68 @@ export function statusReport(data: Uint8Array): StatusReport {
     !r ||
     !object(r.StatusItems) ||
     !Array.isArray(r.Errors) ||
-    !r.Errors.every(object)
+    !r.Errors.every(object) ||
+    (r.FullReport !== undefined && typeof r.FullReport !== 'boolean')
   )
     throw new TypeError('Invalid status report')
   return r
+}
+
+export function isDeclarationEndpoint(value: unknown): value is string {
+  return (
+    typeof value === 'string' &&
+    /^declaration\/(activation|asset|configuration|management)\/[a-zA-Z0-9][a-zA-Z0-9._-]{0,254}$/.test(
+      value,
+    )
+  )
+}
+
+// These bodies can be fingerprinted before the service attaches its server token.
+export interface Body {
+  Type: DeclarationType
+  Identifier: string
+  Payload: Dictionary
+}
+export function activationBody(
+  Identifier: string,
+  ids: readonly string[],
+): Body {
+  return {
+    Type: 'com.apple.activation.simple',
+    Identifier,
+    Payload: { StandardConfigurations: [...ids] },
+  }
+}
+export function subscriptionsBody(
+  Identifier: string,
+  names: readonly string[],
+): Body {
+  return {
+    Type: 'com.apple.configuration.management.status-subscriptions',
+    Identifier,
+    Payload: { StatusItems: names.map((Name) => ({ Name })) },
+  }
+}
+export function packageBody(
+  Identifier: string,
+  ManifestURL: string,
+  Install: 'Required' | 'Optional' = 'Required',
+): Body {
+  return {
+    Type: 'com.apple.configuration.package',
+    Identifier,
+    Payload: { ManifestURL, InstallBehavior: { Install } },
+  }
+}
+export function softwareUpdateBody(
+  Identifier: string,
+  TargetOSVersion: string,
+  TargetBuildVersion: string,
+  TargetLocalDateTime: string,
+): Body {
+  return {
+    Type: 'com.apple.configuration.softwareupdate.enforcement.specific',
+    Identifier,
+    Payload: { TargetOSVersion, TargetBuildVersion, TargetLocalDateTime },
+  }
 }

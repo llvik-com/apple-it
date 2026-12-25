@@ -1,11 +1,11 @@
 # Apple IT for TypeScript
 
-One server-side SDK for Apple Business, Automated Device Enrollment, MDM, profiles, declarative device management, APNs and Apps and Books. ES modules with TypeScript declarations and no runtime dependencies. Requires a Fetch-compatible runtime.
+One server-side SDK for Apple Business, Automated Device Enrollment, MDM, profiles, declarative device management, APNs and Apps and Books. ES modules with TypeScript declarations. The XML plist parser uses `saxes`. Requires a Fetch-compatible runtime.
 
 ## Install
 
 ```sh
-npm install @llvik/apple-it-ts@1.0.0
+npm install @llvik/apple-it-ts@1.1.0
 ```
 
 ## Device management
@@ -34,7 +34,7 @@ const activation = ddm.activation('activate', 'a1', ['os'])
 const items = ddm.manifest('revision', [sub, activation])
 ```
 
-Use `profiles.payload` and `profiles.profile` to create an unsigned profile. Use a property list codec to encode profiles and commands and decode device messages. Change the server token when a declaration changes, and the manifest token when its contents change. Authenticate and authorize the device before returning declarations.
+Use `profiles.payload` and `profiles.profile` to create an unsigned profile. Use `mdm.encodePlist` for profiles, `mdm.encodeCommand` for command dictionaries and `mdm.parseMdmMessage` for received XML. Change the server token when a declaration changes, and the manifest token when its contents change. Authenticate and authorize the device before returning declarations.
 
 ```ts
 import { wake, type Transport } from '@llvik/apple-it-ts/apns'
@@ -50,6 +50,31 @@ export function notify(
 ```
 
 Supply a trusted HTTP/2 Fetch-compatible transport bound to the organization's MDM certificate. A plain Fetch call without that identity cannot authenticate an MDM push. Keep transports isolated by organization. See the [module guide](https://github.com/llvik-com/apple-it#modules) for supported operations and credential requirements.
+
+## Automated enrollment and device messages
+
+```ts
+import { ade, mdm } from '@llvik/apple-it-ts'
+
+export async function inventory(
+  clearToken: string,
+  checkOwnership: () => Promise<void>,
+) {
+  const request = ade.connection(ade.parseToken(clearToken), {
+    beforePost: checkOwnership,
+  })
+  return request('fetchDevices', { limit: 100 })
+}
+
+const plist = mdm.encodeCommand('inventory-1', {
+  RequestType: 'DeviceInformation',
+  Queries: ['SerialNumber'],
+})
+```
+
+Use a separate connection per enrollment server and run requests sequentially. The connection signs GET /session, handles replacement session headers and retries a single 401. The hook runs before each POST, including the retry. The managed connection accepts `getAccount`, `fetchDevices`, `syncDevices`, `defineProfile` and `assignProfile`. Use `ade.client` with an existing session for the other operations.
+
+Use `apns.deliver` to send one wake with an optional request UUID and inspect retry delays and token invalidation timestamps. The caller decides whether to retry and whether the response still matches the device's active token. Use `profiles.parseConfigurationProfile` for unsigned system profiles without MDM or declarations payloads. Signing, CMS decryption and private key custody stay with your service.
 
 ## Apple Business API
 

@@ -2,4 +2,4 @@
 // Package appleit identifies the release shared by all service packages.
 package appleit
 
-const Version = "1.0.0"
+const Version = "1.1.0"

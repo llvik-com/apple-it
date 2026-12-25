@@ -1,6 +1,6 @@
 {
   "name": "@llvik/apple-it-ts",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Server-side Apple IT SDK for Apple Business, automated enrollment, MDM, profiles, DDM, APNs and Apps and Books.",
   "keywords": [
     "apple",
@@ -65,12 +65,15 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test sdk.test.mjs",
+    "test": "npm run build && node --test sdk.test.mjs enrollment.test.mjs",
     "typecheck": "tsc --noEmit",
     "prepack": "npm run build"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
-    "prettier": "3.7.4"
+    "prettier": "3.7.4",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "saxes": "6.0.0"
   }
 }

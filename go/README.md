@@ -1,11 +1,11 @@
 # Apple IT for Go
 
-One server-side SDK for Apple Business, Automated Device Enrollment, MDM, profiles, declarative device management, APNs and Apps and Books. Requires Go 1.22 or later and uses only the standard library.
+One server-side SDK for Apple Business, Automated Device Enrollment, MDM, profiles, declarative device management, APNs and Apps and Books. Requires Go 1.22 or later. XML property lists use `howett.net/plist`.
 
 ## Install
 
 ```sh
-go get github.com/llvik-com/apple-it/go@v1.0.0
+go get github.com/llvik-com/apple-it/go@v1.1.0
 ```
 
 ## Device management
@@ -43,7 +43,33 @@ func Notify(ctx context.Context, tr http.RoundTripper, message apns.Message) (st
 }
 ```
 
-Use an HTTP/2 transport with the appropriate MDM client certificate for each organization. Use a property list codec for MDM commands and unsigned profiles. See the [module guide](https://github.com/llvik-com/apple-it#modules) for DDM synchronization, Apps and Books, credentials and application responsibilities.
+Use an HTTP/2 transport with the appropriate MDM client certificate for each organization. Use `mdm.EncodeCommand`, `mdm.ParsePlist` and `profiles.Encode` for XML property lists. See the [module guide](https://github.com/llvik-com/apple-it#modules) for DDM synchronization, Apps and Books, credentials and application responsibilities.
+
+## Automated enrollment and device messages
+
+```go
+package example
+
+import (
+    "context"
+    "time"
+
+    "github.com/llvik-com/apple-it/go/ade"
+)
+
+func Inventory(ctx context.Context, clearToken []byte, checkOwnership func() error) (map[string]any, error) {
+    token, _, err := ade.ParseToken(clearToken, time.Now())
+    if err != nil {
+        return nil, err
+    }
+    conn := ade.NewConnection(token, nil, "")
+    return conn.Do(ctx, ade.FetchDevices, map[string]int{"limit": 100}, checkOwnership)
+}
+```
+
+Use a separate connection per enrollment server, sequentially. The connection signs GET /session, handles replacement session headers and retries a single 401. The hook runs before each session exchange and device request. The managed connection accepts `GetAccount`, `FetchDevices`, `SyncDevices`, `DefineProfile` and `AssignProfile`. Use `ade.Client` with an existing session for the other operations.
+
+Use `apns.NewRequest` with a dedicated mTLS client and disabled redirects. Call `apns.Classify` before closing the response body to obtain retry delays and invalidation timestamps. Your service decides whether to retry or invalidate the active device token. `profiles.ParseConfigurationProfile` checks unsigned system profiles without MDM or declarations payloads. Signing, CMS decryption and private key custody stay with your service.
 
 ## Apple Business API
 

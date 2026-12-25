@@ -32,7 +32,7 @@ func Payload(t PayloadType, id Identity, settings Dictionary) (Dictionary, error
 	return build(string(t), id, settings), nil
 }
 func Profile(id Identity, content []Dictionary, settings Dictionary) (Dictionary, error) {
-	if !id.valid() || len(content) == 0 {
+	if _, encrypted := settings["EncryptedPayloadContent"]; encrypted || !id.valid() || len(content) == 0 {
 		return nil, errors.New("invalid profile")
 	}
 	ids := map[string]bool{id.Identifier: true}

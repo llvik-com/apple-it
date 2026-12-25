@@ -1,5 +1,5 @@
 // Package mdm constructs command dictionaries and checks decoded MDM messages.
-// Use a plist codec for input and output. Authenticate the device before processing its message.
+// Use ParsePlist and EncodeCommand for input and output. Authenticate the device before processing its message.
 package mdm
 
 import (
@@ -36,19 +36,21 @@ const (
 	NotNow             Status = "NotNow"
 )
 
+func (s Status) Valid() bool {
+	switch s {
+	case Idle, Acknowledged, CommandError, CommandFormatError, NotNow:
+		return true
+	}
+	return false
+}
+
 // Result validates the UUID of a receipt if expected is nonempty.
 func Result(message Dictionary, expected string) (Status, error) {
 	s, _ := message["Status"].(string)
 	id, _ := message["CommandUUID"].(string)
-	switch status := Status(s); status {
-	case Idle:
-		if expected == "" {
-			return status, nil
-		}
-	case Acknowledged, CommandError, CommandFormatError, NotNow:
-		if strings.TrimSpace(id) != "" && (expected == "" || expected == id) {
-			return status, nil
-		}
+	status := Status(s)
+	if status.Valid() && ((status == Idle && expected == "") || (status != Idle && strings.TrimSpace(id) != "" && (expected == "" || expected == id))) {
+		return status, nil
 	}
 	return "", errors.New("invalid or mismatched MDM response")
 }
