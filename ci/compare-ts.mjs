@@ -1,4 +1,4 @@
-import ts from '../ts/node_modules/typescript/lib/typescript.js'
+import ts from '@typescript/typescript6'
 import { resolve } from 'node:path'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'

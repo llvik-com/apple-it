@@ -20,6 +20,7 @@ jobs:
           go-version: stable
           cache: false
       - run: npm ci --prefix ts --ignore-scripts --no-audit --no-fund
+      - run: npm ci --prefix ci --omit=optional --ignore-scripts --no-audit --no-fund
       - run: go install golang.org/x/exp/cmd/apidiff@v0.0.0-20261221221335-b60be12c2001
       - run: npm run build --prefix ts
       - run: bash ci/compatibility.sh
