@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
-import ts from '../ts/node_modules/typescript/lib/typescript.js'
+import ts from '@typescript/typescript6'
 import { summary } from './report.mjs'
 
 const read = (p) => readFileSync(p, 'utf8')

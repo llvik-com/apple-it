@@ -12,10 +12,13 @@ A separate job accepts a patch limited to generated paths. Each distinct patch g
 
 ## Checks
 
-- **SDK checks** covers Node.js 20, 22, 24 and 26, Go 1.22 and stable, Linux, Windows, macOS, Workerd, generated files, API compatibility and cross-language target checks. The minimum Go toolchain runs on Linux.
+- **SDK checks** covers Node.js 20, 22, 24 and 26, Go 1.22 and stable, Linux, Windows, Workerd, generated files, API compatibility and cross-language target checks. The minimum Go toolchain runs on Linux.
+- **macOS compatibility** is a manual check for Node.js 24 and stable Go on a Mac. Select **Actions → macOS compatibility → Run workflow** to test a branch. Pull requests and releases do not wait for a Mac runner. Protocol tests for all six device platforms remain in **SDK checks**.
 - **Security checks** runs dependency audits, Go vulnerability checks and CodeQL for Actions, Go and TypeScript. PRs also receive dependency review. Dependabot proposes dependency upgrades weekly.
 - **Public API compatibility** compares the last reachable stable tag for each language against the current build. It compares public subpaths, declaration types and values using TypeScript and compares Go module exports using apidiff. A flagged change requires human review and a compatible migration. No static check guarantees runtime compatibility.
-- **SDK documentation** publishes the public [reference](https://llvik-com.github.io/apple-it/) on main. To preview it locally, build both SDKs and run `node ci/docs.mjs`. Serve the resulting `site/` directory.
+- **SDK documentation** publishes the public [reference](https://llvik-com.github.io/apple-it/) on main. To preview it locally, run `npm ci --prefix ts`, `npm ci --prefix ci --ignore-scripts`, `npm run build --prefix ts` and `node ci/docs.mjs` from the repository root. Serve the resulting `site/` directory.
+
+The SDK builds with the TypeScript compiler locked in `ts/`. Documentation and API comparison read its emitted declarations with the [TypeScript 6 compatibility API](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) locked in `ci/`. This keeps the analysis tools independent of the SDK compiler version.
 
 ## Release
 
