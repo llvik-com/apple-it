@@ -4,7 +4,7 @@ All release decisions are manual. Merging a change updates documentation and sta
 
 ## Review Apple changes
 
-At 02:17 UTC daily, **Check Apple APIs** reads the public [Apple Device Management release branch](https://github.com/apple/device-management/tree/release) and Apple's DocC pages for Apple Business, Device Assignment and Apps and Books. No Apple account, certificate, customer data or long-lived repository token is used. The manual run defaults to preview and never creates a branch in that mode.
+At 08:00 Beijing time (00:00 UTC) daily, **Check Apple APIs** reads the public [Apple Device Management release branch](https://github.com/apple/device-management/tree/release) and Apple's DocC pages for Apple Business, Device Assignment and Apps and Books. No Apple account, certificate, customer data or long-lived repository token is used. The manual run defaults to preview and never creates a branch in that mode.
 
 The read-only collection job refreshes the endpoint catalogs, parameter and response fingerprints, per-platform rules, and both language bindings. It ignores prose when comparing REST contracts. An upstream download failure stops collection. An extraction failure proposes a blocked draft containing a review marker. Resolve the extraction issue, regenerate and remove `spec/apple-review.json` before merging. Review new operation names, eligibility rules and removed features. The importer cannot infer all semantics in Apple's prose.
 
