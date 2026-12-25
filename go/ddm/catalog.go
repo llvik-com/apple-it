@@ -1,0 +1,145 @@
+// Code generated from Apple Device Management. DO NOT EDIT.
+package ddm
+
+type DeclarationType string
+
+const (
+	DeclarationActivationSimple                               DeclarationType = "com.apple.activation.simple"
+	DeclarationAssetCredentialAcme                            DeclarationType = "com.apple.asset.credential.acme"
+	DeclarationAssetCredentialCertificate                     DeclarationType = "com.apple.asset.credential.certificate"
+	DeclarationAssetCredentialIdentity                        DeclarationType = "com.apple.asset.credential.identity"
+	DeclarationAssetCredentialScep                            DeclarationType = "com.apple.asset.credential.scep"
+	DeclarationAssetCredentialUserpassword                    DeclarationType = "com.apple.asset.credential.userpassword"
+	DeclarationAssetData                                      DeclarationType = "com.apple.asset.data"
+	DeclarationAssetUseridentity                              DeclarationType = "com.apple.asset.useridentity"
+	DeclarationConfigurationAccessibilitySettings             DeclarationType = "com.apple.configuration.accessibility.settings"
+	DeclarationConfigurationAccountCaldav                     DeclarationType = "com.apple.configuration.account.caldav"
+	DeclarationConfigurationAccountCarddav                    DeclarationType = "com.apple.configuration.account.carddav"
+	DeclarationConfigurationAccountExchange                   DeclarationType = "com.apple.configuration.account.exchange"
+	DeclarationConfigurationAccountGoogle                     DeclarationType = "com.apple.configuration.account.google"
+	DeclarationConfigurationAccountLdap                       DeclarationType = "com.apple.configuration.account.ldap"
+	DeclarationConfigurationAccountMail                       DeclarationType = "com.apple.configuration.account.mail"
+	DeclarationConfigurationAccountSettings                   DeclarationType = "com.apple.configuration.account.settings"
+	DeclarationConfigurationAccountSubscribedCalendar         DeclarationType = "com.apple.configuration.account.subscribed-calendar"
+	DeclarationConfigurationAppManaged                        DeclarationType = "com.apple.configuration.app.managed"
+	DeclarationConfigurationAppSettings                       DeclarationType = "com.apple.configuration.app.settings"
+	DeclarationConfigurationAudioAccessorySettings            DeclarationType = "com.apple.configuration.audio-accessory.settings"
+	DeclarationConfigurationBatterySettings                   DeclarationType = "com.apple.configuration.battery.settings"
+	DeclarationConfigurationContentCacheSettings              DeclarationType = "com.apple.configuration.content-cache.settings"
+	DeclarationConfigurationDiskmanagementSettings            DeclarationType = "com.apple.configuration.diskmanagement.settings"
+	DeclarationConfigurationExtensibleSso                     DeclarationType = "com.apple.configuration.extensible-sso"
+	DeclarationConfigurationExternalIntelligenceSettings      DeclarationType = "com.apple.configuration.external-intelligence.settings"
+	DeclarationConfigurationIntelligenceSettings              DeclarationType = "com.apple.configuration.intelligence.settings"
+	DeclarationConfigurationKeyboardSettings                  DeclarationType = "com.apple.configuration.keyboard.settings"
+	DeclarationConfigurationLegacy                            DeclarationType = "com.apple.configuration.legacy"
+	DeclarationConfigurationLegacyInteractive                 DeclarationType = "com.apple.configuration.legacy.interactive"
+	DeclarationConfigurationManagementStatusSubscriptions     DeclarationType = "com.apple.configuration.management.status-subscriptions"
+	DeclarationConfigurationMathSettings                      DeclarationType = "com.apple.configuration.math.settings"
+	DeclarationConfigurationMigrationAssistantSettings        DeclarationType = "com.apple.configuration.migration-assistant.settings"
+	DeclarationConfigurationNetworkDnsProxy                   DeclarationType = "com.apple.configuration.network.dns-proxy"
+	DeclarationConfigurationNetworkDnsSettings                DeclarationType = "com.apple.configuration.network.dns-settings"
+	DeclarationConfigurationNetworkRelay                      DeclarationType = "com.apple.configuration.network.relay"
+	DeclarationConfigurationNetworkVpnAlwaysOn                DeclarationType = "com.apple.configuration.network.vpn.always-on"
+	DeclarationConfigurationNetworkVpnIkev2                   DeclarationType = "com.apple.configuration.network.vpn.ikev2"
+	DeclarationConfigurationNetworkVpnIpsec                   DeclarationType = "com.apple.configuration.network.vpn.ipsec"
+	DeclarationConfigurationNetworkVpnVpnPlugin               DeclarationType = "com.apple.configuration.network.vpn.vpn-plugin"
+	DeclarationConfigurationPackage                           DeclarationType = "com.apple.configuration.package"
+	DeclarationConfigurationPasscodeSettings                  DeclarationType = "com.apple.configuration.passcode.settings"
+	DeclarationConfigurationSafariBookmarks                   DeclarationType = "com.apple.configuration.safari.bookmarks"
+	DeclarationConfigurationSafariExtensionsSettings          DeclarationType = "com.apple.configuration.safari.extensions.settings"
+	DeclarationConfigurationSafariSettings                    DeclarationType = "com.apple.configuration.safari.settings"
+	DeclarationConfigurationScreensharingConnection           DeclarationType = "com.apple.configuration.screensharing.connection"
+	DeclarationConfigurationScreensharingConnectionGroup      DeclarationType = "com.apple.configuration.screensharing.connection.group"
+	DeclarationConfigurationScreensharingHostSettings         DeclarationType = "com.apple.configuration.screensharing.host.settings"
+	DeclarationConfigurationSecurityCertificate               DeclarationType = "com.apple.configuration.security.certificate"
+	DeclarationConfigurationSecurityIdentity                  DeclarationType = "com.apple.configuration.security.identity"
+	DeclarationConfigurationSecurityPasskeyAttestation        DeclarationType = "com.apple.configuration.security.passkey.attestation"
+	DeclarationConfigurationServicesBackgroundTasks           DeclarationType = "com.apple.configuration.services.background-tasks"
+	DeclarationConfigurationServicesConfigurationFiles        DeclarationType = "com.apple.configuration.services.configuration-files"
+	DeclarationConfigurationSiriSettings                      DeclarationType = "com.apple.configuration.siri.settings"
+	DeclarationConfigurationSoftwareupdateEnforcementSpecific DeclarationType = "com.apple.configuration.softwareupdate.enforcement.specific"
+	DeclarationConfigurationSoftwareupdateSettings            DeclarationType = "com.apple.configuration.softwareupdate.settings"
+	DeclarationConfigurationWatchEnrollment                   DeclarationType = "com.apple.configuration.watch.enrollment"
+	DeclarationConfigurationWebcontentFilterPlugin            DeclarationType = "com.apple.configuration.webcontent-filter.plugin"
+	DeclarationManagementOrganizationInfo                     DeclarationType = "com.apple.management.organization-info"
+	DeclarationManagementProperties                           DeclarationType = "com.apple.management.properties"
+	DeclarationManagementServerCapabilities                   DeclarationType = "com.apple.management.server-capabilities"
+)
+
+func (t DeclarationType) Valid() bool {
+	switch t {
+	case DeclarationActivationSimple, DeclarationAssetCredentialAcme, DeclarationAssetCredentialCertificate, DeclarationAssetCredentialIdentity, DeclarationAssetCredentialScep, DeclarationAssetCredentialUserpassword, DeclarationAssetData, DeclarationAssetUseridentity, DeclarationConfigurationAccessibilitySettings, DeclarationConfigurationAccountCaldav, DeclarationConfigurationAccountCarddav, DeclarationConfigurationAccountExchange, DeclarationConfigurationAccountGoogle, DeclarationConfigurationAccountLdap, DeclarationConfigurationAccountMail, DeclarationConfigurationAccountSettings, DeclarationConfigurationAccountSubscribedCalendar, DeclarationConfigurationAppManaged, DeclarationConfigurationAppSettings, DeclarationConfigurationAudioAccessorySettings, DeclarationConfigurationBatterySettings, DeclarationConfigurationContentCacheSettings, DeclarationConfigurationDiskmanagementSettings, DeclarationConfigurationExtensibleSso, DeclarationConfigurationExternalIntelligenceSettings, DeclarationConfigurationIntelligenceSettings, DeclarationConfigurationKeyboardSettings, DeclarationConfigurationLegacy, DeclarationConfigurationLegacyInteractive, DeclarationConfigurationManagementStatusSubscriptions, DeclarationConfigurationMathSettings, DeclarationConfigurationMigrationAssistantSettings, DeclarationConfigurationNetworkDnsProxy, DeclarationConfigurationNetworkDnsSettings, DeclarationConfigurationNetworkRelay, DeclarationConfigurationNetworkVpnAlwaysOn, DeclarationConfigurationNetworkVpnIkev2, DeclarationConfigurationNetworkVpnIpsec, DeclarationConfigurationNetworkVpnVpnPlugin, DeclarationConfigurationPackage, DeclarationConfigurationPasscodeSettings, DeclarationConfigurationSafariBookmarks, DeclarationConfigurationSafariExtensionsSettings, DeclarationConfigurationSafariSettings, DeclarationConfigurationScreensharingConnection, DeclarationConfigurationScreensharingConnectionGroup, DeclarationConfigurationScreensharingHostSettings, DeclarationConfigurationSecurityCertificate, DeclarationConfigurationSecurityIdentity, DeclarationConfigurationSecurityPasskeyAttestation, DeclarationConfigurationServicesBackgroundTasks, DeclarationConfigurationServicesConfigurationFiles, DeclarationConfigurationSiriSettings, DeclarationConfigurationSoftwareupdateEnforcementSpecific, DeclarationConfigurationSoftwareupdateSettings, DeclarationConfigurationWatchEnrollment, DeclarationConfigurationWebcontentFilterPlugin, DeclarationManagementOrganizationInfo, DeclarationManagementProperties, DeclarationManagementServerCapabilities:
+		return true
+	}
+	return false
+}
+
+type StatusItem string
+
+const (
+	StatusItemAccountListCaldav                                StatusItem = "account.list.caldav"
+	StatusItemAccountListCarddav                               StatusItem = "account.list.carddav"
+	StatusItemAccountListExchange                              StatusItem = "account.list.exchange"
+	StatusItemAccountListGoogle                                StatusItem = "account.list.google"
+	StatusItemAccountListLdap                                  StatusItem = "account.list.ldap"
+	StatusItemAccountListMailIncoming                          StatusItem = "account.list.mail.incoming"
+	StatusItemAccountListMailOutgoing                          StatusItem = "account.list.mail.outgoing"
+	StatusItemAccountListSubscribedCalendar                    StatusItem = "account.list.subscribed-calendar"
+	StatusItemAppManagedList                                   StatusItem = "app.managed.list"
+	StatusItemContentCacheInfo                                 StatusItem = "content-cache.info"
+	StatusItemContentCacheParents                              StatusItem = "content-cache.parents"
+	StatusItemContentCachePeers                                StatusItem = "content-cache.peers"
+	StatusItemContentCacheStatus                               StatusItem = "content-cache.status"
+	StatusItemDeviceIdentifierSerialNumber                     StatusItem = "device.identifier.serial-number"
+	StatusItemDeviceIdentifierUdid                             StatusItem = "device.identifier.udid"
+	StatusItemDeviceModelFamily                                StatusItem = "device.model.family"
+	StatusItemDeviceModelIdentifier                            StatusItem = "device.model.identifier"
+	StatusItemDeviceModelMarketingName                         StatusItem = "device.model.marketing-name"
+	StatusItemDeviceModelNumber                                StatusItem = "device.model.number"
+	StatusItemDeviceOperatingSystemBuildVersion                StatusItem = "device.operating-system.build-version"
+	StatusItemDeviceOperatingSystemFamily                      StatusItem = "device.operating-system.family"
+	StatusItemDeviceOperatingSystemMarketingName               StatusItem = "device.operating-system.marketing-name"
+	StatusItemDeviceOperatingSystemSupplementalBuildVersion    StatusItem = "device.operating-system.supplemental.build-version"
+	StatusItemDeviceOperatingSystemSupplementalExtraVersion    StatusItem = "device.operating-system.supplemental.extra-version"
+	StatusItemDeviceOperatingSystemVersion                     StatusItem = "device.operating-system.version"
+	StatusItemDevicePowerBatteryHealth                         StatusItem = "device.power.battery-health"
+	StatusItemDevicePowerBatteryShipMode                       StatusItem = "device.power.battery-ship-mode"
+	StatusItemDeviceSystemHealth                               StatusItem = "device.system.health"
+	StatusItemDiskmanagementFilevaultEnabled                   StatusItem = "diskmanagement.filevault.enabled"
+	StatusItemEnhancedLoggingApplecareToken                    StatusItem = "enhanced-logging.applecare-token"
+	StatusItemEnhancedLoggingNoninteractiveEligibility         StatusItem = "enhanced-logging.noninteractive-eligibility"
+	StatusItemEnhancedLoggingStatus                            StatusItem = "enhanced-logging.status"
+	StatusItemEnhancedLoggingTimestamp                         StatusItem = "enhanced-logging.timestamp"
+	StatusItemManagementClientCapabilities                     StatusItem = "management.client-capabilities"
+	StatusItemManagementDeclarations                           StatusItem = "management.declarations"
+	StatusItemMdmApp                                           StatusItem = "mdm.app"
+	StatusItemMdmEnrollmentType                                StatusItem = "mdm.enrollment-type"
+	StatusItemMdmIsAwaitingConfiguration                       StatusItem = "mdm.is-awaiting-configuration"
+	StatusItemMdmIsReturnToService                             StatusItem = "mdm.is-return-to-service"
+	StatusItemMdmIsSharedIpad                                  StatusItem = "mdm.is-shared-ipad"
+	StatusItemMdmPushMagic                                     StatusItem = "mdm.push-magic"
+	StatusItemMdmPushToken                                     StatusItem = "mdm.push-token"
+	StatusItemMigrationAssistantReport                         StatusItem = "migration-assistant.report"
+	StatusItemMigrationAssistantState                          StatusItem = "migration-assistant.state"
+	StatusItemPackageList                                      StatusItem = "package.list"
+	StatusItemPasscodeIsCompliant                              StatusItem = "passcode.is-compliant"
+	StatusItemPasscodeIsPresent                                StatusItem = "passcode.is-present"
+	StatusItemScreensharingConnectionGroupUnresolvedConnection StatusItem = "screensharing.connection.group.unresolved-connection"
+	StatusItemSecurityCertificateList                          StatusItem = "security.certificate.list"
+	StatusItemSecurityLockdownMode                             StatusItem = "security.lockdown-mode"
+	StatusItemServicesBackgroundTask                           StatusItem = "services.background-task"
+	StatusItemSoftwareupdateBetaEnrollment                     StatusItem = "softwareupdate.beta-enrollment"
+	StatusItemSoftwareupdateDeviceId                           StatusItem = "softwareupdate.device-id"
+	StatusItemSoftwareupdateFailureReason                      StatusItem = "softwareupdate.failure-reason"
+	StatusItemSoftwareupdateInstallReason                      StatusItem = "softwareupdate.install-reason"
+	StatusItemSoftwareupdateInstallState                       StatusItem = "softwareupdate.install-state"
+	StatusItemSoftwareupdatePendingVersion                     StatusItem = "softwareupdate.pending-version"
+)
+
+func (t StatusItem) Valid() bool {
+	switch t {
+	case StatusItemAccountListCaldav, StatusItemAccountListCarddav, StatusItemAccountListExchange, StatusItemAccountListGoogle, StatusItemAccountListLdap, StatusItemAccountListMailIncoming, StatusItemAccountListMailOutgoing, StatusItemAccountListSubscribedCalendar, StatusItemAppManagedList, StatusItemContentCacheInfo, StatusItemContentCacheParents, StatusItemContentCachePeers, StatusItemContentCacheStatus, StatusItemDeviceIdentifierSerialNumber, StatusItemDeviceIdentifierUdid, StatusItemDeviceModelFamily, StatusItemDeviceModelIdentifier, StatusItemDeviceModelMarketingName, StatusItemDeviceModelNumber, StatusItemDeviceOperatingSystemBuildVersion, StatusItemDeviceOperatingSystemFamily, StatusItemDeviceOperatingSystemMarketingName, StatusItemDeviceOperatingSystemSupplementalBuildVersion, StatusItemDeviceOperatingSystemSupplementalExtraVersion, StatusItemDeviceOperatingSystemVersion, StatusItemDevicePowerBatteryHealth, StatusItemDevicePowerBatteryShipMode, StatusItemDeviceSystemHealth, StatusItemDiskmanagementFilevaultEnabled, StatusItemEnhancedLoggingApplecareToken, StatusItemEnhancedLoggingNoninteractiveEligibility, StatusItemEnhancedLoggingStatus, StatusItemEnhancedLoggingTimestamp, StatusItemManagementClientCapabilities, StatusItemManagementDeclarations, StatusItemMdmApp, StatusItemMdmEnrollmentType, StatusItemMdmIsAwaitingConfiguration, StatusItemMdmIsReturnToService, StatusItemMdmIsSharedIpad, StatusItemMdmPushMagic, StatusItemMdmPushToken, StatusItemMigrationAssistantReport, StatusItemMigrationAssistantState, StatusItemPackageList, StatusItemPasscodeIsCompliant, StatusItemPasscodeIsPresent, StatusItemScreensharingConnectionGroupUnresolvedConnection, StatusItemSecurityCertificateList, StatusItemSecurityLockdownMode, StatusItemServicesBackgroundTask, StatusItemSoftwareupdateBetaEnrollment, StatusItemSoftwareupdateDeviceId, StatusItemSoftwareupdateFailureReason, StatusItemSoftwareupdateInstallReason, StatusItemSoftwareupdateInstallState, StatusItemSoftwareupdatePendingVersion:
+		return true
+	}
+	return false
+}

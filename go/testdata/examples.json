@@ -1,0 +1,34 @@
+{
+  "command": {
+    "CommandUUID": "inventory-1",
+    "Command": {
+      "RequestType": "DeviceInformation",
+      "Queries": [
+        "SerialNumber",
+        "OSVersion"
+      ]
+    }
+  },
+  "manifest": {
+    "DeclarationsToken": "revision",
+    "Declarations": {
+      "Activations": [
+        {
+          "Identifier": "activate",
+          "ServerToken": "a1"
+        }
+      ],
+      "Configurations": [
+        {
+          "Identifier": "os",
+          "ServerToken": "s1"
+        }
+      ],
+      "Assets": [],
+      "Management": []
+    }
+  },
+  "wake": {
+    "mdm": "wake"
+  }
+}

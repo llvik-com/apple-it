@@ -1,0 +1,221 @@
+// Code generated from Apple Device Management. DO NOT EDIT.
+export const version = '1.0.0'
+export const operations = {
+  listDevices: { method: 'GET', path: '/v1/orgDevices', body: false },
+  getDevice: { method: 'GET', path: '/v1/orgDevices/{id}', body: false },
+  listAppleCare: {
+    method: 'GET',
+    path: '/v1/orgDevices/{id}/appleCareCoverage',
+    body: false,
+  },
+  listManagedDevices: { method: 'GET', path: '/v1/mdmDevices', body: false },
+  getManagedDevice: {
+    method: 'GET',
+    path: '/v1/mdmDevices/{id}/details',
+    body: false,
+  },
+  listServers: { method: 'GET', path: '/v1/mdmServers', body: false },
+  getServer: { method: 'GET', path: '/v1/mdmServers/{id}', body: false },
+  createServer: { method: 'POST', path: '/v1/mdmServers', body: true },
+  updateServer: { method: 'PATCH', path: '/v1/mdmServers/{id}', body: true },
+  deleteServer: { method: 'DELETE', path: '/v1/mdmServers/{id}', body: false },
+  listServerDevices: {
+    method: 'GET',
+    path: '/v1/mdmServers/{id}/relationships/devices',
+    body: false,
+  },
+  getAssignedServerId: {
+    method: 'GET',
+    path: '/v1/orgDevices/{id}/relationships/assignedServer',
+    body: false,
+  },
+  getAssignedServer: {
+    method: 'GET',
+    path: '/v1/orgDevices/{id}/assignedServer',
+    body: false,
+  },
+  createActivity: {
+    method: 'POST',
+    path: '/v1/orgDeviceActivities',
+    body: true,
+  },
+  getActivity: {
+    method: 'GET',
+    path: '/v1/orgDeviceActivities/{id}',
+    body: false,
+  },
+  listUsers: { method: 'GET', path: '/v1/users', body: false },
+  getUser: { method: 'GET', path: '/v1/users/{id}', body: false },
+  listGroups: { method: 'GET', path: '/v1/userGroups', body: false },
+  getGroup: { method: 'GET', path: '/v1/userGroups/{id}', body: false },
+  listGroupUsers: {
+    method: 'GET',
+    path: '/v1/userGroups/{id}/relationships/users',
+    body: false,
+  },
+  listUnits: { method: 'GET', path: '/v1/organizationalUnits', body: false },
+  getUnit: { method: 'GET', path: '/v1/organizationalUnits/{id}', body: false },
+  listApps: { method: 'GET', path: '/v1/apps', body: false },
+  getApp: { method: 'GET', path: '/v1/apps/{id}', body: false },
+  listPackages: { method: 'GET', path: '/v1/packages', body: false },
+  getPackage: { method: 'GET', path: '/v1/packages/{id}', body: false },
+  listBlueprints: { method: 'GET', path: '/v1/blueprints', body: false },
+  createBlueprint: { method: 'POST', path: '/v1/blueprints', body: true },
+  getBlueprint: { method: 'GET', path: '/v1/blueprints/{id}', body: false },
+  updateBlueprint: { method: 'PATCH', path: '/v1/blueprints/{id}', body: true },
+  deleteBlueprint: {
+    method: 'DELETE',
+    path: '/v1/blueprints/{id}',
+    body: false,
+  },
+  listBlueprintApps: {
+    method: 'GET',
+    path: '/v1/blueprints/{id}/relationships/apps',
+    body: false,
+  },
+  addBlueprintApps: {
+    method: 'POST',
+    path: '/v1/blueprints/{id}/relationships/apps',
+    body: true,
+  },
+  removeBlueprintApps: {
+    method: 'DELETE',
+    path: '/v1/blueprints/{id}/relationships/apps',
+    body: true,
+  },
+  listBlueprintConfigurations: {
+    method: 'GET',
+    path: '/v1/blueprints/{id}/relationships/configurations',
+    body: false,
+  },
+  addBlueprintConfigurations: {
+    method: 'POST',
+    path: '/v1/blueprints/{id}/relationships/configurations',
+    body: true,
+  },
+  removeBlueprintConfigurations: {
+    method: 'DELETE',
+    path: '/v1/blueprints/{id}/relationships/configurations',
+    body: true,
+  },
+  listBlueprintPackages: {
+    method: 'GET',
+    path: '/v1/blueprints/{id}/relationships/packages',
+    body: false,
+  },
+  addBlueprintPackages: {
+    method: 'POST',
+    path: '/v1/blueprints/{id}/relationships/packages',
+    body: true,
+  },
+  removeBlueprintPackages: {
+    method: 'DELETE',
+    path: '/v1/blueprints/{id}/relationships/packages',
+    body: true,
+  },
+  listBlueprintDevices: {
+    method: 'GET',
+    path: '/v1/blueprints/{id}/relationships/orgDevices',
+    body: false,
+  },
+  addBlueprintDevices: {
+    method: 'POST',
+    path: '/v1/blueprints/{id}/relationships/orgDevices',
+    body: true,
+  },
+  removeBlueprintDevices: {
+    method: 'DELETE',
+    path: '/v1/blueprints/{id}/relationships/orgDevices',
+    body: true,
+  },
+  listBlueprintUsers: {
+    method: 'GET',
+    path: '/v1/blueprints/{id}/relationships/users',
+    body: false,
+  },
+  addBlueprintUsers: {
+    method: 'POST',
+    path: '/v1/blueprints/{id}/relationships/users',
+    body: true,
+  },
+  removeBlueprintUsers: {
+    method: 'DELETE',
+    path: '/v1/blueprints/{id}/relationships/users',
+    body: true,
+  },
+  listBlueprintGroups: {
+    method: 'GET',
+    path: '/v1/blueprints/{id}/relationships/userGroups',
+    body: false,
+  },
+  addBlueprintGroups: {
+    method: 'POST',
+    path: '/v1/blueprints/{id}/relationships/userGroups',
+    body: true,
+  },
+  removeBlueprintGroups: {
+    method: 'DELETE',
+    path: '/v1/blueprints/{id}/relationships/userGroups',
+    body: true,
+  },
+  listConfigurations: {
+    method: 'GET',
+    path: '/v1/configurations',
+    body: false,
+  },
+  createConfiguration: {
+    method: 'POST',
+    path: '/v1/configurations',
+    body: true,
+  },
+  getConfiguration: {
+    method: 'GET',
+    path: '/v1/configurations/{id}',
+    body: false,
+  },
+  updateConfiguration: {
+    method: 'PATCH',
+    path: '/v1/configurations/{id}',
+    body: true,
+  },
+  deleteConfiguration: {
+    method: 'DELETE',
+    path: '/v1/configurations/{id}',
+    body: false,
+  },
+  executeCommand: {
+    method: 'POST',
+    path: '/v1/mdmCommandExecutions',
+    body: true,
+  },
+  getCommand: {
+    method: 'GET',
+    path: '/v1/mdmCommandExecutions/{id}',
+    body: false,
+  },
+  listWebhooks: { method: 'GET', path: '/v1/webhooks', body: false },
+  getWebhook: { method: 'GET', path: '/v1/webhooks/{id}', body: false },
+  createWebhook: { method: 'POST', path: '/v1/webhooks', body: true },
+  updateWebhook: { method: 'PATCH', path: '/v1/webhooks/{id}', body: true },
+  deleteWebhook: { method: 'DELETE', path: '/v1/webhooks/{id}', body: false },
+  listDeliveries: {
+    method: 'GET',
+    path: '/v1/webhooks/{id}/deliveries',
+    body: false,
+  },
+  retryDelivery: { method: 'POST', path: '/v1/webhookDeliveries', body: true },
+  pingWebhook: { method: 'POST', path: '/v1/webhookPings', body: true },
+  listAuditEvents: { method: 'GET', path: '/v1/auditEvents', body: false },
+  listUnitUsers: {
+    method: 'GET',
+    path: '/v1/organizationalUnits/{id}/relationships/users',
+    body: false,
+  },
+  getActivationLock: {
+    method: 'GET',
+    path: '/v1/orgDevices/{id}/activationLockStatus',
+    body: false,
+  },
+} as const
+for (const op of Object.values(operations)) Object.freeze(op)
+Object.freeze(operations)

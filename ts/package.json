@@ -1,0 +1,76 @@
+{
+  "name": "@llvik/apple-it-ts",
+  "version": "1.0.0",
+  "description": "Server-side Apple IT SDK for Apple Business, automated enrollment, MDM, profiles, DDM, APNs and Apps and Books.",
+  "keywords": [
+    "apple",
+    "apple-business-api",
+    "mdm",
+    "ade",
+    "ddm",
+    "apns",
+    "vpp"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/llvik-com/apple-it.git",
+    "directory": "ts"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./business": {
+      "types": "./dist/business.d.ts",
+      "default": "./dist/business.js"
+    },
+    "./ade": {
+      "types": "./dist/ade.d.ts",
+      "default": "./dist/ade.js"
+    },
+    "./mdm": {
+      "types": "./dist/mdm.d.ts",
+      "default": "./dist/mdm.js"
+    },
+    "./ddm": {
+      "types": "./dist/ddm.d.ts",
+      "default": "./dist/ddm.js"
+    },
+    "./profiles": {
+      "types": "./dist/profiles.d.ts",
+      "default": "./dist/profiles.js"
+    },
+    "./apns": {
+      "types": "./dist/apns.d.ts",
+      "default": "./dist/apns.js"
+    },
+    "./vpp": {
+      "types": "./dist/vpp.d.ts",
+      "default": "./dist/vpp.js"
+    }
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "LICENSE.apple-device-management.txt"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test sdk.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "prettier": "3.7.4"
+  }
+}

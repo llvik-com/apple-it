@@ -1,0 +1,148 @@
+// Code generated from Apple Device Management. DO NOT EDIT.
+package business
+
+// Version identifies the SDK release.
+const Version = "1.0.0"
+
+// Operation identifies an Apple Business API endpoint.
+type Operation string
+
+const (
+	ListDevices                   Operation = "listDevices"
+	GetDevice                     Operation = "getDevice"
+	ListAppleCare                 Operation = "listAppleCare"
+	ListManagedDevices            Operation = "listManagedDevices"
+	GetManagedDevice              Operation = "getManagedDevice"
+	ListServers                   Operation = "listServers"
+	GetServer                     Operation = "getServer"
+	CreateServer                  Operation = "createServer"
+	UpdateServer                  Operation = "updateServer"
+	DeleteServer                  Operation = "deleteServer"
+	ListServerDevices             Operation = "listServerDevices"
+	GetAssignedServerId           Operation = "getAssignedServerId"
+	GetAssignedServer             Operation = "getAssignedServer"
+	CreateActivity                Operation = "createActivity"
+	GetActivity                   Operation = "getActivity"
+	ListUsers                     Operation = "listUsers"
+	GetUser                       Operation = "getUser"
+	ListGroups                    Operation = "listGroups"
+	GetGroup                      Operation = "getGroup"
+	ListGroupUsers                Operation = "listGroupUsers"
+	ListUnits                     Operation = "listUnits"
+	GetUnit                       Operation = "getUnit"
+	ListApps                      Operation = "listApps"
+	GetApp                        Operation = "getApp"
+	ListPackages                  Operation = "listPackages"
+	GetPackage                    Operation = "getPackage"
+	ListBlueprints                Operation = "listBlueprints"
+	CreateBlueprint               Operation = "createBlueprint"
+	GetBlueprint                  Operation = "getBlueprint"
+	UpdateBlueprint               Operation = "updateBlueprint"
+	DeleteBlueprint               Operation = "deleteBlueprint"
+	ListBlueprintApps             Operation = "listBlueprintApps"
+	AddBlueprintApps              Operation = "addBlueprintApps"
+	RemoveBlueprintApps           Operation = "removeBlueprintApps"
+	ListBlueprintConfigurations   Operation = "listBlueprintConfigurations"
+	AddBlueprintConfigurations    Operation = "addBlueprintConfigurations"
+	RemoveBlueprintConfigurations Operation = "removeBlueprintConfigurations"
+	ListBlueprintPackages         Operation = "listBlueprintPackages"
+	AddBlueprintPackages          Operation = "addBlueprintPackages"
+	RemoveBlueprintPackages       Operation = "removeBlueprintPackages"
+	ListBlueprintDevices          Operation = "listBlueprintDevices"
+	AddBlueprintDevices           Operation = "addBlueprintDevices"
+	RemoveBlueprintDevices        Operation = "removeBlueprintDevices"
+	ListBlueprintUsers            Operation = "listBlueprintUsers"
+	AddBlueprintUsers             Operation = "addBlueprintUsers"
+	RemoveBlueprintUsers          Operation = "removeBlueprintUsers"
+	ListBlueprintGroups           Operation = "listBlueprintGroups"
+	AddBlueprintGroups            Operation = "addBlueprintGroups"
+	RemoveBlueprintGroups         Operation = "removeBlueprintGroups"
+	ListConfigurations            Operation = "listConfigurations"
+	CreateConfiguration           Operation = "createConfiguration"
+	GetConfiguration              Operation = "getConfiguration"
+	UpdateConfiguration           Operation = "updateConfiguration"
+	DeleteConfiguration           Operation = "deleteConfiguration"
+	ExecuteCommand                Operation = "executeCommand"
+	GetCommand                    Operation = "getCommand"
+	ListWebhooks                  Operation = "listWebhooks"
+	GetWebhook                    Operation = "getWebhook"
+	CreateWebhook                 Operation = "createWebhook"
+	UpdateWebhook                 Operation = "updateWebhook"
+	DeleteWebhook                 Operation = "deleteWebhook"
+	ListDeliveries                Operation = "listDeliveries"
+	RetryDelivery                 Operation = "retryDelivery"
+	PingWebhook                   Operation = "pingWebhook"
+	ListAuditEvents               Operation = "listAuditEvents"
+	ListUnitUsers                 Operation = "listUnitUsers"
+	GetActivationLock             Operation = "getActivationLock"
+)
+
+var endpoints = map[Operation]endpoint{
+	ListDevices:                   {"GET", "/v1/orgDevices", false},
+	GetDevice:                     {"GET", "/v1/orgDevices/{id}", false},
+	ListAppleCare:                 {"GET", "/v1/orgDevices/{id}/appleCareCoverage", false},
+	ListManagedDevices:            {"GET", "/v1/mdmDevices", false},
+	GetManagedDevice:              {"GET", "/v1/mdmDevices/{id}/details", false},
+	ListServers:                   {"GET", "/v1/mdmServers", false},
+	GetServer:                     {"GET", "/v1/mdmServers/{id}", false},
+	CreateServer:                  {"POST", "/v1/mdmServers", true},
+	UpdateServer:                  {"PATCH", "/v1/mdmServers/{id}", true},
+	DeleteServer:                  {"DELETE", "/v1/mdmServers/{id}", false},
+	ListServerDevices:             {"GET", "/v1/mdmServers/{id}/relationships/devices", false},
+	GetAssignedServerId:           {"GET", "/v1/orgDevices/{id}/relationships/assignedServer", false},
+	GetAssignedServer:             {"GET", "/v1/orgDevices/{id}/assignedServer", false},
+	CreateActivity:                {"POST", "/v1/orgDeviceActivities", true},
+	GetActivity:                   {"GET", "/v1/orgDeviceActivities/{id}", false},
+	ListUsers:                     {"GET", "/v1/users", false},
+	GetUser:                       {"GET", "/v1/users/{id}", false},
+	ListGroups:                    {"GET", "/v1/userGroups", false},
+	GetGroup:                      {"GET", "/v1/userGroups/{id}", false},
+	ListGroupUsers:                {"GET", "/v1/userGroups/{id}/relationships/users", false},
+	ListUnits:                     {"GET", "/v1/organizationalUnits", false},
+	GetUnit:                       {"GET", "/v1/organizationalUnits/{id}", false},
+	ListApps:                      {"GET", "/v1/apps", false},
+	GetApp:                        {"GET", "/v1/apps/{id}", false},
+	ListPackages:                  {"GET", "/v1/packages", false},
+	GetPackage:                    {"GET", "/v1/packages/{id}", false},
+	ListBlueprints:                {"GET", "/v1/blueprints", false},
+	CreateBlueprint:               {"POST", "/v1/blueprints", true},
+	GetBlueprint:                  {"GET", "/v1/blueprints/{id}", false},
+	UpdateBlueprint:               {"PATCH", "/v1/blueprints/{id}", true},
+	DeleteBlueprint:               {"DELETE", "/v1/blueprints/{id}", false},
+	ListBlueprintApps:             {"GET", "/v1/blueprints/{id}/relationships/apps", false},
+	AddBlueprintApps:              {"POST", "/v1/blueprints/{id}/relationships/apps", true},
+	RemoveBlueprintApps:           {"DELETE", "/v1/blueprints/{id}/relationships/apps", true},
+	ListBlueprintConfigurations:   {"GET", "/v1/blueprints/{id}/relationships/configurations", false},
+	AddBlueprintConfigurations:    {"POST", "/v1/blueprints/{id}/relationships/configurations", true},
+	RemoveBlueprintConfigurations: {"DELETE", "/v1/blueprints/{id}/relationships/configurations", true},
+	ListBlueprintPackages:         {"GET", "/v1/blueprints/{id}/relationships/packages", false},
+	AddBlueprintPackages:          {"POST", "/v1/blueprints/{id}/relationships/packages", true},
+	RemoveBlueprintPackages:       {"DELETE", "/v1/blueprints/{id}/relationships/packages", true},
+	ListBlueprintDevices:          {"GET", "/v1/blueprints/{id}/relationships/orgDevices", false},
+	AddBlueprintDevices:           {"POST", "/v1/blueprints/{id}/relationships/orgDevices", true},
+	RemoveBlueprintDevices:        {"DELETE", "/v1/blueprints/{id}/relationships/orgDevices", true},
+	ListBlueprintUsers:            {"GET", "/v1/blueprints/{id}/relationships/users", false},
+	AddBlueprintUsers:             {"POST", "/v1/blueprints/{id}/relationships/users", true},
+	RemoveBlueprintUsers:          {"DELETE", "/v1/blueprints/{id}/relationships/users", true},
+	ListBlueprintGroups:           {"GET", "/v1/blueprints/{id}/relationships/userGroups", false},
+	AddBlueprintGroups:            {"POST", "/v1/blueprints/{id}/relationships/userGroups", true},
+	RemoveBlueprintGroups:         {"DELETE", "/v1/blueprints/{id}/relationships/userGroups", true},
+	ListConfigurations:            {"GET", "/v1/configurations", false},
+	CreateConfiguration:           {"POST", "/v1/configurations", true},
+	GetConfiguration:              {"GET", "/v1/configurations/{id}", false},
+	UpdateConfiguration:           {"PATCH", "/v1/configurations/{id}", true},
+	DeleteConfiguration:           {"DELETE", "/v1/configurations/{id}", false},
+	ExecuteCommand:                {"POST", "/v1/mdmCommandExecutions", true},
+	GetCommand:                    {"GET", "/v1/mdmCommandExecutions/{id}", false},
+	ListWebhooks:                  {"GET", "/v1/webhooks", false},
+	GetWebhook:                    {"GET", "/v1/webhooks/{id}", false},
+	CreateWebhook:                 {"POST", "/v1/webhooks", true},
+	UpdateWebhook:                 {"PATCH", "/v1/webhooks/{id}", true},
+	DeleteWebhook:                 {"DELETE", "/v1/webhooks/{id}", false},
+	ListDeliveries:                {"GET", "/v1/webhooks/{id}/deliveries", false},
+	RetryDelivery:                 {"POST", "/v1/webhookDeliveries", true},
+	PingWebhook:                   {"POST", "/v1/webhookPings", true},
+	ListAuditEvents:               {"GET", "/v1/auditEvents", false},
+	ListUnitUsers:                 {"GET", "/v1/organizationalUnits/{id}/relationships/users", false},
+	GetActivationLock:             {"GET", "/v1/orgDevices/{id}/activationLockStatus", false},
+}
