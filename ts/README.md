@@ -5,7 +5,40 @@ One server-side SDK for Apple Business, Automated Device Enrollment, MDM, profil
 ## Install
 
 ```sh
-npm install @llvik/apple-it-ts@1.1.0
+npm install @llvik/apple-it-ts@1.2.0
+```
+
+## Platform checks
+
+Use `platform` to check commands and profiles against the actual OS, version, enrollment method, channel and access rights. The [platform guide](https://github.com/llvik-com/apple-it/blob/main/PLATFORMS.md) covers iOS, iPadOS, macOS, tvOS, watchOS and visionOS.
+
+```ts
+import * as platform from '@llvik/apple-it-ts/platform'
+
+const phone = {
+  platform: 'iOS',
+  version: '18.2',
+  enrollment: 'automated',
+  supervised: true,
+  accessRights: 16,
+} satisfies platform.Target
+
+const inventory = platform.command(phone, 'inventory-1', 'DeviceInformation', {
+  Queries: ['OSVersion'],
+})
+const code = platform.validate(phone, 'command', 'DeviceInformation', {
+  Queries: ['WiFiMAC'],
+}) // accessRights
+const kind: platform.PayloadFor<'iOS'> = 'com.apple.applicationaccess'
+const restrictions = platform.payload(
+  phone,
+  kind,
+  {
+    identifier: 'org.example.policy',
+    uuid: '79f00115-c20d-421a-ba68-20fe457bdce1',
+  },
+  { allowAirDrop: false },
+)
 ```
 
 ## Device management

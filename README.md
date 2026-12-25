@@ -9,19 +9,20 @@ Server-side SDKs for Apple device management. Each language has one installable 
 
 ## Modules
 
-| Module                                                                                                 | Scope                                                                                                                            | What your application supplies                                                          |
-| ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| [business](https://developer.apple.com/documentation/applebusinessapi)                                 | 67 operations for organization devices, services, coverage, webhooks and audit events                                            | OAuth access token                                                                      |
-| [ade](https://developer.apple.com/documentation/devicemanagement/device-assignment)                    | Session exchange and 15 operations for Automated Device Enrollment                                                               | Decrypted server token, signed OAuth 1.0a header or an existing ADE session             |
-| [mdm](https://developer.apple.com/documentation/devicemanagement/commands-and-queries)                 | Read and write XML plists, build commands, recognize check-ins and correlate results                                             | Device authentication, delivery and persistence                                         |
-| [profiles](https://developer.apple.com/documentation/devicemanagement/profile-specific-payload-keys)   | Build ACME, SCEP and MDM payloads, wrap encrypted content, check unsigned system profiles                                        | Payload settings, identifiers, CMS encryption and signing                               |
-| [ddm](https://developer.apple.com/documentation/devicemanagement/devicemanagement-declarations)        | Create declarations, activations, status subscriptions, sync tokens and manifests, look up declarations and parse status reports | Authorized device scope, stable tokens, check-in endpoints and storage                  |
-| [apns](https://developer.apple.com/documentation/devicemanagement/sending-mdm-commands-to-a-device)    | Send MDM wakes and interpret provider IDs, retry delays and token invalidations                                                  | HTTP/2 transport with the corresponding client certificate, topic, token and push magic |
-| [vpp](https://developer.apple.com/documentation/devicemanagement/app-book-and-subscription-management) | 22 Apps and Books v2 operations including assets, subscriptions, users and events                                                | Content token for the organizational unit                                               |
+| Module                                                                                                 | Scope                                                                                                                                      | What your application supplies                                                          |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| [business](https://developer.apple.com/documentation/applebusinessapi)                                 | 67 operations for organization devices, services, coverage, webhooks and audit events                                                      | OAuth access token                                                                      |
+| [ade](https://developer.apple.com/documentation/devicemanagement/device-assignment)                    | Session exchange and 15 operations for Automated Device Enrollment                                                                         | Decrypted server token, signed OAuth 1.0a header or an existing ADE session             |
+| [platform](PLATFORMS.md)                                                                               | Identify six Apple platforms, check enrollment and command availability, build validated commands, configuration payloads and declarations | Authenticated device state, channel, supervision and access rights                      |
+| [mdm](https://developer.apple.com/documentation/devicemanagement/commands-and-queries)                 | Read and write XML plists, build commands, recognize check-ins and correlate results                                                       | Device authentication, delivery and persistence                                         |
+| [profiles](https://developer.apple.com/documentation/devicemanagement/profile-specific-payload-keys)   | Build ACME, SCEP and MDM payloads, wrap encrypted content, check unsigned system profiles                                                  | Payload settings, identifiers, CMS encryption and signing                               |
+| [ddm](https://developer.apple.com/documentation/devicemanagement/devicemanagement-declarations)        | Create declarations, activations, status subscriptions, sync tokens and manifests, look up declarations and parse status reports           | Authorized device scope, stable tokens, check-in endpoints and storage                  |
+| [apns](https://developer.apple.com/documentation/devicemanagement/sending-mdm-commands-to-a-device)    | Send MDM wakes and interpret provider IDs, retry delays and token invalidations                                                            | HTTP/2 transport with the corresponding client certificate, topic, token and push magic |
+| [vpp](https://developer.apple.com/documentation/devicemanagement/app-book-and-subscription-management) | 22 Apps and Books v2 operations including assets, subscriptions, users and events                                                          | Content token for the organizational unit                                               |
 
 Use a separate client and credential scope per organization. Keep private keys and tokens server-side. Only pass a trusted transport that enforces the expected TLS identity and does not follow redirects. The SDKs do not issue credentials, store secrets or run a device management server.
 
-The command, profile and declaration catalogs cover identifiers. Builders check their envelopes and leave payload-specific attributes, OS support and enrollment restrictions to your application. Consult the linked Apple documentation before sending commands. Some operations change device ownership or erase data. Authorize them individually.
+Use the [platform module](PLATFORMS.md) for iOS, iPadOS, macOS, tvOS, watchOS and visionOS. The original protocol builders remain available for low-level envelope construction. Consult the linked Apple documentation before sending commands. Some operations change device ownership or erase data. Authorize them individually.
 
 ## Upgrading from the Business clients
 
@@ -36,6 +37,7 @@ npm ci --prefix ts --ignore-scripts
 node scripts/generate.mjs
 npm test --prefix ts
 (cd go && go test ./... && go vet ./...)
+node scripts/check-platform-parity.mjs
 git diff --exit-code
 ```
 
@@ -44,7 +46,7 @@ Tests use synthetic data and fake transports. The normal build requires no Apple
 ### Updating Apple definitions
 
 1. Review Apple's changes and update `spec/business-sources.json` for new or removed Apple Business endpoints. Run `node scripts/refresh-business.mjs`. An optional first argument points to a cache of DocC JSON files.
-2. Check out [apple/device-management](https://github.com/apple/device-management) at the revision in `spec/versions.json`, or update that revision after review. Run `node scripts/refresh-device.mjs /path/to/device-management`. An optional second argument specifies a Device Management DocC JSON cache.
+2. Check out [apple/device-management](https://github.com/apple/device-management) at the revision in `spec/versions.json`, or update that revision after review. Run `node scripts/refresh-device.mjs /path/to/device-management` with Python 3 and PyYAML 6 installed for platform schema extraction. Review `spec/products.json` and `spec/enrollment.json` against Apple’s enrollment guidance. An optional second argument specifies a Device Management DocC JSON cache.
 3. Review changes to `spec/`. Check methods, path parameters, body requirements, supported platforms and permissions. Regenerate and run the tests above. Verify generated differences before committing.
 4. To add another language, create a directory for it, keep its package metadata there, and generate from the reviewed JSON files. Reuse the examples in `spec/examples.json`.
 

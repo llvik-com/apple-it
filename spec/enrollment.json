@@ -1,0 +1,8 @@
+{
+  "iOS": { "automated": "13.0", "profile": "4.0", "accountDevice": "17.0", "accountUser": "15.0" },
+  "iPadOS": { "automated": "13.1", "profile": "13.1", "accountDevice": "17.0", "accountUser": "15.0" },
+  "macOS": { "automated": "10.14.4", "profile": "10.7", "accountDevice": "14.0", "accountUser": "14.0" },
+  "tvOS": { "automated": "13.0", "profile": "9.0" },
+  "watchOS": { "automated": "10.0" },
+  "visionOS": { "automated": "2.0", "accountDevice": "1.1", "accountUser": "1.1" }
+}

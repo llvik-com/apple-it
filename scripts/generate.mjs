@@ -133,3 +133,6 @@ for (const [mod, specs] of Object.entries(types)) {
   await writeGo(mod + '/catalog.go', src)
   await writeTS(mod + '-catalog', out)
 }
+
+await import('./generate-platform.mjs')
+await copyFile('spec/platform-cases.json', 'go/testdata/platform-cases.json')

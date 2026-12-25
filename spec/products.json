@@ -1,0 +1,8 @@
+{
+  "iOS": "^(ios|iphone([0-9]+,[0-9]+)?)$",
+  "iPadOS": "^(ipados|ipad([0-9]+,[0-9]+)?)$",
+  "macOS": "^(macosx?|osx|(mac(book(air|pro)?|mini|studio|pro|virtual)?|imac(pro)?|virtualmac|xserve)([0-9]+,[0-9]+)?)$",
+  "tvOS": "^(tvos|appletv([0-9]+,[0-9]+)?)$",
+  "watchOS": "^(watchos|(apple)?watch([0-9]+,[0-9]+)?)$",
+  "visionOS": "^(visionos|(apple)?visionpro|realitydevice([0-9]+,[0-9]+)?)$"
+}

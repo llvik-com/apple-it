@@ -5,7 +5,39 @@ One server-side SDK for Apple Business, Automated Device Enrollment, MDM, profil
 ## Install
 
 ```sh
-go get github.com/llvik-com/apple-it/go@v1.1.0
+go get github.com/llvik-com/apple-it/go@v1.2.0
+```
+
+## Platform checks
+
+The [platform guide](https://github.com/llvik-com/apple-it/blob/main/PLATFORMS.md) covers iOS, iPadOS, macOS, tvOS, watchOS and visionOS. Supply the actual OS version, channel, enrollment state and granted rights.
+
+```go
+package example
+
+import (
+    "github.com/llvik-com/apple-it/go/mdm"
+    "github.com/llvik-com/apple-it/go/platform"
+    "github.com/llvik-com/apple-it/go/profiles"
+)
+
+func inventory() (mdm.Dictionary, error) {
+    phone := platform.Target{
+        Platform: platform.IOS, Version: "18.2", Enrollment: platform.Automated,
+        Supervised: true, AccessRights: 16,
+    }
+    return platform.Command(phone, "inventory-1", mdm.CommandDeviceInformation,
+        mdm.Dictionary{"Queries": []string{"OSVersion"}})
+}
+
+func restrictions(phone platform.Target) (profiles.Dictionary, error) {
+    id := profiles.Identity{
+        Identifier: "org.example.policy",
+        UUID: "79f00115-c20d-421a-ba68-20fe457bdce1",
+    }
+    return platform.IOSPayloadApplicationaccess.Build(phone, id,
+        profiles.Dictionary{"allowAirDrop": false})
+}
 ```
 
 ## Device management

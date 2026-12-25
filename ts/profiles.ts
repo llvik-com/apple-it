@@ -59,7 +59,7 @@ function secureURL(input: string) {
   return url.protocol === 'https:' && !url.username && !url.password
 }
 type Settings = Record<string, Plist>
-/** Standard macOS device-channel payload with a linked identity. */
+/** Standard MDM device-channel payload with a linked identity. */
 export function mdmPayload(
   id: Identity,
   options: {

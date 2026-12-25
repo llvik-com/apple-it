@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 // Usage: node refresh-device.mjs <apple/device-management checkout> [DocC cache]
 import { readFile, writeFile, readdir, mkdir, copyFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -146,3 +147,7 @@ for (const [mod, specs] of Object.entries({
   }
 }
 await writeFile('spec/types.json', JSON.stringify(types, null, 2) + '\n')
+
+execFileSync('python3', ['scripts/refresh-platform.py', checkout], {
+  stdio: 'inherit',
+})
