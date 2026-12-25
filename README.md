@@ -50,7 +50,17 @@ Tests use synthetic data and fake transports. The normal build requires no Apple
 
 ### Releasing
 
-Each language has independent versions. Set the TypeScript version in `ts/package.json` and its lockfile, and the Go version in `spec/versions.json`. Regenerate before tagging. TypeScript snapshots use `ts/vX.Y.Z` and npm publishes the reviewed tarball from `ts/`. Go modules require the subdirectory tag `go/vX.Y.Z`. Verify installation from a clean project after publishing.
+Each language has independent versions. Set the TypeScript version in `ts/package.json` and its lockfile, and the Go version in `spec/versions.json`. Regenerate before tagging. Push `ts/vX.Y.Z` to publish the TypeScript SDK to npm. Go modules require the subdirectory tag `go/vX.Y.Z`. Verify installation from a clean project after publishing.
+
+#### TypeScript release workflow
+
+The [npm workflow](https://github.com/llvik-com/apple-it/actions/workflows/publish-npm.yml) runs for `ts/v*` tags. A manual **Run workflow** on the main branch builds, tests and checks a clean installation without publishing. No GitHub Release page is required.
+
+1. Update `ts/package.json` and `ts/package-lock.json` to the same stable version, then run `node scripts/generate.mjs`. Run the tests and review the changes.
+2. Commit the changes and push the reviewed commit to `main`. Create and push the corresponding `ts/vX.Y.Z` tag. The version in the tag must match the package and generated catalog.
+3. The packaging job checks the file list and all entry points. The publish job verifies the SHA-512 checksum and sends the exact tarball to npm with provenance. Only the publish job can request an OIDC identity, and the `npm` environment only allows TypeScript release tags.
+
+The npm trusted publisher is bound to `llvik-com/apple-it`, `publish-npm.yml` and the `npm` environment. If any name changes, update the trust configuration before the next release. Do not add a long-lived npm token.
 
 ## License
 

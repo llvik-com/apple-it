@@ -1,0 +1,109 @@
+name: Publish TypeScript SDK to npm
+
+on:
+  push:
+    tags: ['ts/v*']
+  # Manual runs only verify the package. They cannot publish.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.repository == 'llvik-com/apple-it' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: ts
+    outputs:
+      sha512: ${{ steps.bundle.outputs.sha512 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check package identity and tag
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import pkg from './package.json' with {type: 'json'}
+          assert.equal(pkg.name, '@llvik/apple-it-ts')
+          assert.equal(pkg.repository.url, 'git+https://github.com/llvik-com/apple-it.git')
+          assert.match(pkg.version, /^\d+\.\d+\.\d+$/)
+          if (process.env.GITHUB_EVENT_NAME === 'push') {
+            assert.equal(process.env.GITHUB_REF, 'refs/tags/ts/v' + pkg.version)
+          }
+          NODE
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - name: Pack and check the public files
+        id: bundle
+        run: |
+          npm pack --json --ignore-scripts > "$RUNNER_TEMP/pack.json"
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { readFileSync, renameSync } from 'node:fs'
+          import pkg from './package.json' with {type: 'json'}
+          import { version } from './dist/index.js'
+          const [bundle] = JSON.parse(readFileSync(process.env.RUNNER_TEMP + '/pack.json'))
+          assert.equal(bundle.name, pkg.name)
+          assert.equal(bundle.version, pkg.version)
+          assert.equal(version, pkg.version, 'Regenerate the TypeScript operation catalog')
+          const files = new Set(bundle.files.map(f => f.path))
+          for (const path of files) {
+            assert.match(path, /^(?:dist\/[a-z-]+(?:\.js|\.d\.ts)|README\.md|package\.json|LICENSE(?:\.apple-device-management\.txt)?)$/)
+          }
+          for (const path of ['LICENSE','LICENSE.apple-device-management.txt','README.md',...Object.values(pkg.exports).flatMap(Object.values)]) {
+            assert.ok(files.has(path.replace(/^\.\//,'')), 'Missing file ' + path)
+          }
+          renameSync(bundle.filename, 'package.tgz')
+          NODE
+          echo "sha512=$(sha512sum package.tgz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Verify installation in a clean project
+        run: |
+          archive="$PWD/package.tgz"
+          cd "$(mktemp -d)"
+          npm init -y >/dev/null
+          npm install --ignore-scripts --no-audit --no-fund "$archive"
+          node --input-type=module <<'NODE'
+          for (const subpath of ['', '/business', '/ade', '/apns', '/mdm', '/profiles', '/ddm', '/vpp']) {
+            await import('@llvik/apple-it-ts' + subpath)
+          }
+          NODE
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package
+          path: ts/package.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: package
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    environment: npm
+    concurrency: npm-apple-it-ts
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package
+      - name: Publish verified tarball with npm trusted publishing
+        env:
+          EXPECTED_SHA512: ${{ needs.package.outputs.sha512 }}
+        run: |
+          echo "$EXPECTED_SHA512  package.tgz" | sha512sum --check --strict -
+          npm publish ./package.tgz --access public --ignore-scripts --provenance
